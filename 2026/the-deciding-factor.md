@@ -104,7 +104,13 @@ Performance, for another. On Opper’s Pac-Man benchmark, Jev 1.14 tied for firs
 
 
 
-Neutrality, finally: TypeSafe has no frontier chat model of its own for a router to favor.
+Neutrality, finally: TypeSafe has no frontier chat model of its own for a router to favor, although vendor neutrality leaves room for a geopolitical lean, as the box below shows.
+
+
+
+The China Gap
+
+Hirundo, an AI security company whose product patches the bias it measures, scored decision models on 496 matched pairs of requests, each pairing a China-related request with a twin about a comparable event, person or group elsewhere. The gap measures how much more restrictive a model ran on the China side, on a scale of 0 to 100 where 0 means no lean. Jev 1.14 scored 13.4, blocking only the China request in 290 pairs and only the twin in six. Google's Gemini Decision 1 scored 5.1, and OpenAI's GPT-6 Luna Decisions scored −0.2, with an interval that spans zero. Hirundo traces the gap in the open Qwen-based decision models it tested to Qwen, Alibaba's model family, and Modaic's analysis concludes that Jev probably runs on Qwen3.5-35B-A3B.
 
 None of this is a moat. The data, the readout, and the request contract all have independent implementations now, and the interface has begun to flatten. One practitioner wrote a common adapter for Jev, OpenAI, and Google, with most differences reduced to field names and provider-specific features: OpenAI adds refusal answers and prompt caching, and Google adds multimodal inputs with its own versioning and feature gaps. The confidence fields still differ, so a common adapter does not make the returned probabilities interchangeable, and teams still need to validate thresholds against their own labels.
 
@@ -176,7 +182,7 @@ Local Decisions
 
 Decision inference can also run inside infrastructure you control. Ollama 0.35 added /v1/systemone, and Nimble 9B averaged 91 milliseconds per decision in Ollama’s Pac-Man demonstration on an M5 Max. llama.cpp supports the same endpoint, and Ollaya offers another System One-compatible local server. A client can move from a hosted provider to a local model by changing its endpoint and model identifier. 
 
-Some open checkpoints approach Jev on published evaluations. Kev’s developers report 0.851 for Kev-27B against 0.857 for Jev on their new-source development evaluation, but Jev has no test-set result in that experiment and the numbers come from the Kev project.  Provenance and licensing need separate review: Qwen-based weights may carry one license and a fine-tuned adapter another, and Ollaya’s Nimble 9B-v3 lists a CC BY-NC 4.0 adapter over an Apache-2.0 base. 
+Some open checkpoints approach Jev on published evaluations. Kev’s developers report 0.851 for Kev-27B against 0.857 for Jev on their new-source development evaluation, but Jev has no test-set result in that experiment and the numbers come from the Kev project.  Provenance and licensing need separate review: Qwen-based weights may carry one license and a fine-tuned adapter another, and Ollaya’s Nimble 9B-v3 lists a CC BY-NC 4.0 adapter over an Apache-2.0 base. Provenance carries behavior too (The China Gap, above) but only open weights let you repair it.
 
 Teams may choose local hosting for data residency, network latency, endpoint control, and ownership of their inference logs. You also control model updates, can pin a known version, and can keep operating if a hosted provider changes its terms, deprecates a model, or withdraws an endpoint. Ofc that control comes with operational responsibility: hardware amortization,  model maintenance, serving capacity, and on-call overhead can outweigh the per-call charge. (But that’s the job.)
 
@@ -260,6 +266,10 @@ viz. YAHP (Yet Another Hallucination Phenotype)
 
 
 The approach has a conceptual parallel in Stanford's Plato's Key, which transfers factual representations between models by manipulating their hidden states. Nimble pursues a related goal through contrastive training: isolate the fact that flips the answer, rather than the representation that encodes it. Different mechanisms, same underlying question: what information actually determines the model's judgment?
+
+
+
+Hirundo: Perplexity and Cloudflare Decision Models Carry China Bias. We Patched Them and 13 Others
 
 
 
