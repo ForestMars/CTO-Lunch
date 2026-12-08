@@ -53,6 +53,8 @@ Google’s November 16 Threat Intelligence report found exploit_agent on an expo
 
 GreyNoise uncovered an intrusion campaign that turned Check Point's own firewall-management infrastructure against its customers. Tracked as GT13,  the campaign compromised 24 Security Management Servers across at least 22 organizations in 17 countries. The attackers obtained firewall databases, credentials and internal certificate-authority material, issued administrative commands and altered security policies, in some cases effectively disabling the protections those systems were supposed to enforce. They were not simply inside the network. They had gained control of the machinery governing its defenses. When other threat actors began probing one of their compromised relays, they even took steps to protect their own infrastructure. GreyNoise suspects sophisticated automated tooling, potentially AI-assisted, although neither AI involvement nor attribution has been established.
 
+Then came OPTIMJACK, a reminder that you don’t even have to breach a company’s servers to own its users. Attackers compromised Optimizely’s Web Experimentation platform and injected malicious JavaScript directly into customer-hosted CDN scripts across 178 organizations (including Zoom, GitLab, Salesforce, CNN, & Fox) delivering credit card skimmers, crypto wallet clippers, and iOS exploit kits straight into visitors’ browsers. Marketing teams routinely wire client-side A/B testing tools and tag managers into production with blanket Content Security Policy exceptions, effectively handing an external vendor arbitrary code-execution authority on the main thread. For those of you still asking, ok but how did they do it, Optimizely’s signup flow was broken so an admin could be impersonated with out their credentials. 
+
 The absence of an internet-wide catastrophe does not make October’s incidents harmless, any more than it provides future guarantees. It means that the distance between a viable attack and widespread damage still depends on what defenders do: patching, isolating systems, rotating credentials, changing trust relationships and shutting down exposed paths. The defensive response is part of the incident, even when it is less exciting to post about.
 
 Asymmetric Warfare
@@ -160,7 +162,9 @@ These tell you the CTO considerably more about the security of an agentic deploy
 
 30 Discovery & Ownership — Inventory agent identities, shared service accounts, tool connections, credentials and protected resources. Map the actions each production workload can execute. A machine-readable agent-to-resource authority map, with a named sponsor and owner for each workload.
 
-60 Enforcement Boundary — Install PEP (policy Enforcement Point) middleware at the tool boundary. Select OPA or Cedar for PDP (Policy Decision Point) evaluation; connect authoritative identity, relationship and business-state data through PIPs (Policy Information Point). Implement session-scoped delegated credentials and target-specific token exchange. Every tool invocation is evaluated against a structured action policy before execution. Protected APIs perform their own authorization checks.
+45 Revoke Client-side Execution Rights — Move A/B testing and feature flags server-side or to the edge. Where third-party browser scripts are unavoidable, enforce strict Content Security Policies (CSP) without wildcard nonces, pin Subresource Integrity (SRI) hashes, and treat marketing tag managers as untrusted production code paths rather than harmless UI configuration.
+
+60 Enforcement Boundary — Install PEP (policy Enforcement Point) middleware at the tool boundary. Select OPA or Cedar for PDP (Policy Decision Point) evaluation; connect authoritative identity, relationship and business-state data through PIPs (Policy Information Point). Implement session-scoped delegated credentials and target-specific token exchange. Every tool invocation is evaluated against a structured action policy before execution. Protected APIs perform their own authorization checks. 
 
 90 Adversarial & Failure Drills — Exercise prompt injection, tool poisoning, cross-tenant access, credential replay, repeated mutations, interrupted approval flows, policy-service outages and revocation. Tested enforcement coverage, per-action audit receipts, working cancellation and recovery procedures, and a documented exception register.  
 
@@ -181,6 +185,10 @@ Hackers Breach Air Force Cloud One
 
 
 GreyNoise Threat 13.
+
+
+
+“The whole concept of Google Tag Manager was that you could give marketing departments the ability to add ‘tags’ to the website without having to involve engineering. That's how we got 10MB of javascript with every news article.” —stickfigure
 
 
 
